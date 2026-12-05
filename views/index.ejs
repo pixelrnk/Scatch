@@ -1,0 +1,206 @@
+
+<%- include('./partials/header') %>
+
+<div class="min-h-screen bg-[#f5f4f0] text-[#222]">
+
+    <% if(error.length > 0){ %>
+        <div class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-lg bg-red-500 text-white shadow-lg">
+            <%= error %>
+        </div>
+    <% } else if(message.length > 0){ %>
+        <div class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-lg bg-green-600 text-white shadow-lg">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-16 py-10">
+
+        <!-- Main Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+
+            <!-- Left Section -->
+            <div class="relative bg-[#20201e] rounded-3xl overflow-hidden min-h-[600px] flex flex-col justify-between p-10 lg:p-14 text-white">
+
+                <div class="absolute w-80 h-80 bg-[#b68b61] rounded-full blur-[100px] opacity-20 -top-20 -right-20"></div>
+
+                <div class="relative z-10">
+                    <h1 class="text-4xl font-bold tracking-tight">
+                        SCATCH<span class="text-[#c69b70]">.</span>
+                    </h1>
+                    <p class="text-sm tracking-[4px] text-gray-400 mt-2">
+                        STYLE YOUR EVERYDAY
+                    </p>
+                </div>
+
+                <div class="relative z-10 my-16">
+                    <p class="text-[#c69b70] uppercase tracking-[4px] text-sm mb-5">
+                        New Collection 2026
+                    </p>
+
+                    <h2 class="text-5xl lg:text-7xl font-semibold leading-tight">
+                        Fashion is<br>
+                        more than<br>
+                        <span class="text-[#c69b70] italic">clothing.</span>
+                    </h2>
+
+                    <p class="text-gray-400 mt-7 leading-7 max-w-md">
+                        Discover a collection designed for your everyday
+                        moments. Find your style, express yourself and
+                        make every outfit count.
+                    </p>
+
+                    <a href="/shop"
+                       class="inline-block mt-9 px-8 py-4 bg-[#c69b70] text-black rounded-full font-semibold hover:bg-white transition duration-300">
+                        Explore Collection →
+                    </a>
+                </div>
+
+                <div class="relative z-10 flex justify-between items-center border-t border-gray-700 pt-6">
+                    <p class="text-sm text-gray-400">Designed for your lifestyle.</p>
+                    <p class="text-sm text-[#c69b70]">EST. 2025</p>
+                </div>
+
+            </div>
+
+
+            <!-- Right Section -->
+            <div class="w-full max-w-xl mx-auto">
+
+                <div class="mb-10">
+                    <p class="text-[#b68b61] uppercase tracking-[4px] text-xs font-semibold mb-3">
+                        Welcome to Scatch
+                    </p>
+
+                    <h2 class="text-4xl font-semibold">
+                        Your style,<br>
+                        your identity.
+                    </h2>
+
+                    <p class="text-gray-500 mt-3">
+                        Create an account or login to continue shopping.
+                    </p>
+                </div>
+
+
+                <!-- Register Card -->
+                <div class="bg-white p-8 lg:p-10 rounded-2xl shadow-sm mb-7 border border-gray-100">
+
+                    <div class="flex justify-between items-center mb-7">
+                        <h3 class="text-2xl font-semibold">Create Account</h3>
+                        <span class="text-xs bg-[#f5eee7] text-[#9c7049] px-3 py-2 rounded-full">
+                            NEW MEMBER
+                        </span>
+                    </div>
+
+                    <form autocomplete="off" action="/user/register" method="post">
+
+                        <label class="block text-sm font-medium mb-2">
+                            Full Name
+                        </label>
+
+                        <input
+                            class="w-full bg-[#f8f8f7] px-4 py-3 rounded-lg border border-gray-200 mb-5 outline-none focus:border-[#b68b61] transition"
+                            type="text"
+                            placeholder="Enter your full name"
+                            name="fullname"
+                            required
+                        >
+
+                        <label class="block text-sm font-medium mb-2">
+                            Email Address
+                        </label>
+
+                        <input
+                            class="w-full bg-[#f8f8f7] px-4 py-3 rounded-lg border border-gray-200 mb-5 outline-none focus:border-[#b68b61] transition"
+                            type="email"
+                            placeholder="Enter your email"
+                            name="email"
+                            required
+                        >
+
+                        <label class="block text-sm font-medium mb-2">
+                            Password
+                        </label>
+
+                        <input
+                            class="w-full bg-[#f8f8f7] px-4 py-3 rounded-lg border border-gray-200 mb-6 outline-none focus:border-[#b68b61] transition"
+                            type="password"
+                            placeholder="Create a password"
+                            name="password"
+                            required
+                        >
+
+                        <button
+                            class="w-full py-4 bg-[#20201e] text-white rounded-full font-semibold hover:bg-[#b68b61] hover:text-black transition duration-300"
+                            type="submit">
+                            Create My Account →
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Login Card -->
+                <div class="bg-white p-8 lg:p-10 rounded-2xl shadow-sm border border-gray-100">
+
+                    <h3 class="text-2xl font-semibold mb-2">
+                        Welcome Back
+                    </h3>
+
+                    <p class="text-gray-500 text-sm mb-7">
+                        Already have an account? Login here.
+                    </p>
+
+                    <form autocomplete="off" action="/user/login" method="post">
+
+                        <label class="block text-sm font-medium mb-2">
+                            Email Address
+                        </label>
+
+                        <input
+                            class="w-full bg-[#f8f8f7] px-4 py-3 rounded-lg border border-gray-200 mb-5 outline-none focus:border-[#b68b61] transition"
+                            type="email"
+                            placeholder="Enter your email"
+                            name="email"
+                            required
+                        >
+
+                        <label class="block text-sm font-medium mb-2">
+                            Password
+                        </label>
+
+                        <input
+                            class="w-full bg-[#f8f8f7] px-4 py-3 rounded-lg border border-gray-200 mb-6 outline-none focus:border-[#b68b61] transition"
+                            type="password"
+                            placeholder="Enter your password"
+                            name="password"
+                            required
+                        >
+
+                        <button
+                            class="w-full py-4 border border-[#20201e] text-[#20201e] rounded-full font-semibold hover:bg-[#20201e] hover:text-white transition duration-300"
+                            type="submit">
+                            Login to Your Account →
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="text-center py-8 mt-8 border-t border-gray-200">
+            <p class="text-sm text-gray-500">
+                © 2026 SCATCH. All rights reserved.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./partials/footer') %>

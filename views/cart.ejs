@@ -1,0 +1,430 @@
+
+<%- include('./partials/header') %>
+
+<%
+    products = (products || []).filter(function (p) { return p; });
+
+    let subtotal = products.reduce(function (total, p) {
+        return total + Number(p.price || 0);
+    }, 0);
+
+    let totalDiscount = products.reduce(function (total, p) {
+        return total + Number(p.discount || 0);
+    }, 0);
+
+    let platformFee = products.length > 0 ? 20 : 0;
+    let totalAmount = Math.max(subtotal - totalDiscount, 0) + platformFee;
+%>
+
+<style>
+    body {
+        background: #f5f2ec;
+        color: #25251f;
+    }
+
+    .cart-wrapper {
+        max-width: 1250px;
+        margin: auto;
+        padding: 65px 30px;
+    }
+
+    .cart-layout {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 35px;
+        align-items: start;
+    }
+
+    .cart-heading {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .cart-subtitle {
+        color: #89857d;
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .cart-card {
+        display: flex;
+        gap: 24px;
+        padding: 22px;
+        background: white;
+        border: 1px solid #ebe7df;
+        border-radius: 16px;
+        margin-top: 20px;
+        transition: 0.25s;
+    }
+
+    .cart-card:hover {
+        box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+        transform: translateY(-2px);
+    }
+
+    .cart-image {
+        width: 155px;
+        height: 165px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .cart-product-name {
+        font-size: 20px;
+        font-weight: 650;
+        margin-bottom: 12px;
+    }
+
+    .cart-price {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .cart-discount {
+        color: #a98253;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .remove-link {
+        display: inline-block;
+        margin-top: 22px;
+        font-size: 12px;
+        color: #9b5145;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid #d8b8af;
+        padding-bottom: 3px;
+    }
+
+    .remove-link:hover {
+        color: #642c22;
+    }
+
+    .clear-cart {
+        display: inline-block;
+        margin-top: 22px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #9b5145;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .summary-card {
+        background: #fff;
+        padding: 32px;
+        border-radius: 18px;
+        border: 1px solid #ebe7df;
+        position: sticky;
+        top: 30px;
+    }
+
+    .summary-title {
+        font-size: 22px;
+        font-weight: 700;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #eeeae3;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #77736b;
+    }
+
+    .summary-row strong {
+        color: #25251f;
+        font-weight: 600;
+    }
+
+    .discount-value {
+        color: #648264 !important;
+    }
+
+    .summary-divider {
+        height: 1px;
+        background: #e9e5dd;
+        margin: 28px 0;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .total-value {
+        color: #a98253;
+        font-size: 24px;
+    }
+
+    .checkout-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 17px;
+        margin-top: 28px;
+        border-radius: 10px;
+        background: #25251f;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-decoration: none;
+        transition: 0.25s;
+    }
+
+    .checkout-btn:hover {
+        background: #a98253;
+    }
+
+    .continue-shopping {
+        display: block;
+        text-align: center;
+        color: #77736b;
+        font-size: 13px;
+        margin-top: 18px;
+        text-decoration: none;
+    }
+
+    .empty-cart {
+        background: white;
+        border: 1px solid #ebe7df;
+        border-radius: 18px;
+        padding: 60px 25px;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .empty-cart h3 {
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    .empty-cart p {
+        color: #89857d;
+        margin-top: 10px;
+    }
+
+    @media(max-width: 900px) {
+        .cart-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .summary-card {
+            position: static;
+        }
+    }
+
+    @media(max-width: 550px) {
+        .cart-wrapper {
+            padding: 35px 15px;
+        }
+
+        .cart-heading {
+            font-size: 28px;
+        }
+
+        .cart-card {
+            gap: 15px;
+            padding: 14px;
+        }
+
+        .cart-image {
+            width: 110px;
+            height: 130px;
+        }
+
+        .cart-product-name {
+            font-size: 16px;
+        }
+
+        .summary-card {
+            padding: 23px;
+        }
+    }
+</style>
+
+<div class="cart-wrapper">
+
+    <div class="mb-10">
+        <p style="color:#a98253; letter-spacing:3px; font-size:11px; font-weight:700;">
+            YOUR COLLECTION
+        </p>
+
+        <h1 class="cart-heading mt-2">Shopping Cart</h1>
+
+        <p class="cart-subtitle">
+            Review your selected pieces before proceeding.
+        </p>
+    </div>
+
+    <div class="cart-layout">
+
+        <!-- CART ITEMS -->
+        <section>
+
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-semibold">
+                    Your Items
+                    <span style="color:#a98253;">(<%= products.length %>)</span>
+                </h2>
+
+                <% if (products.length > 0) { %>
+                    <a href="/clearcart" class="clear-cart">
+                        Clear Cart ×
+                    </a>
+                <% } %>
+            </div>
+
+            <% if (products.length > 0) { %>
+
+                <% products.forEach(function(product) { %>
+
+                    <article class="cart-card">
+
+                        <div class="cart-image"
+                             style="background:<%= product.bgcolor || '#f1eee8' %>">
+
+                            <% if (product.image && product.image.length > 0) { %>
+
+                                <img
+                                    src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                                    alt="<%= product.name %>"
+                                >
+
+                            <% } else { %>
+
+                                <span style="color:#999; font-size:12px;">No Image</span>
+
+                            <% } %>
+
+                        </div>
+
+                        <div class="flex-1">
+
+                            <p style="font-size:10px; color:#a98253; letter-spacing:2px; font-weight:700;">
+                                SCATCH COLLECTION
+                            </p>
+
+                            <h3 class="cart-product-name mt-2">
+                                <%= product.name %>
+                            </h3>
+
+                            <p class="cart-price">
+                                ₹ <%= product.price %>
+                            </p>
+
+                            <p class="cart-discount">
+                                You save ₹ <%= product.discount || 0 %>
+                            </p>
+
+                            <a href="/removefromcart/<%= product._id %>"
+                               class="remove-link">
+                                REMOVE ITEM
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div class="empty-cart">
+
+                    <div style="font-size:45px; margin-bottom:20px;">🛍</div>
+
+                    <h3>Your cart is waiting</h3>
+
+                    <p>
+                        Looks like you haven't discovered your next favourite piece yet.
+                    </p>
+
+                    <a href="/shop" class="checkout-btn" style="max-width:250px; margin:25px auto 0;">
+                        EXPLORE COLLECTION
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- ORDER SUMMARY -->
+        <aside>
+
+            <div class="summary-card">
+
+                <h2 class="summary-title">
+                    Order Summary
+                </h2>
+
+                <div class="summary-row">
+                    <span>Total MRP</span>
+                    <strong>₹ <%= subtotal %></strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <strong class="discount-value">
+                        − ₹ <%= totalDiscount %>
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Platform Fee</span>
+                    <strong>₹ <%= platformFee %></strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <strong class="discount-value">FREE</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="total-row">
+                    <span>Total Amount</span>
+                    <span class="total-value">₹ <%= totalAmount %></span>
+                </div>
+
+                <% if (products.length > 0) { %>
+
+                    <a href="/checkout" class="checkout-btn">
+                        PROCEED TO CHECKOUT →
+                    </a>
+
+                <% } %>
+
+                <a href="/shop" class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+<%- include('./partials/footer') %>

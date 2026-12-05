@@ -1,0 +1,327 @@
+
+<%- include('./partials/header') %>
+<link rel="stylesheet" href="/css/global.css">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f5f2ec;
+        color: #25251f;
+    }
+
+    .admin-wrapper {
+        min-height: 100vh;
+        padding: 50px 6%;
+    }
+
+    .admin-layout {
+        max-width: 1250px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 30px;
+    }
+
+    .sidebar {
+        background: #25251f;
+        color: #f5f2ec;
+        border-radius: 18px;
+        padding: 32px 24px;
+        min-height: 500px;
+    }
+
+    .sidebar-title {
+        font-size: 12px;
+        color: #b9a58a;
+        letter-spacing: 3px;
+        margin-bottom: 35px;
+        text-transform: uppercase;
+    }
+
+    .sidebar-link {
+        display: block;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        color: #d4d0c7;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+        background: #a98253;
+        color: white;
+    }
+
+    .admin-content {
+        background: #fff;
+        border-radius: 18px;
+        padding: 45px;
+        box-shadow: 0 15px 50px rgba(30, 30, 20, 0.05);
+    }
+
+    .eyebrow {
+        color: #a98253;
+        letter-spacing: 3px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-top: 10px;
+        color: #25251f;
+    }
+
+    .page-description {
+        color: #88857e;
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .section-heading {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eeeae3;
+    }
+
+    .form-section {
+        margin-top: 38px;
+    }
+
+    .field-label {
+        display: block;
+        color: #55534d;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #e7e3dc;
+        border-radius: 10px;
+        background: #faf9f6;
+        color: #25251f;
+        outline: none;
+        transition: 0.2s;
+        font-size: 14px;
+    }
+
+    .form-input:focus {
+        border-color: #a98253;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(169, 130, 83, 0.1);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .upload-box {
+        border: 1px dashed #c9b69b;
+        border-radius: 12px;
+        padding: 25px;
+        background: #faf8f4;
+    }
+
+    .upload-box input {
+        width: 100%;
+        font-size: 13px;
+        color: #777;
+    }
+
+    .submit-btn {
+        margin-top: 35px;
+        background: #25251f;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 16px 28px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+    .submit-btn:hover {
+        background: #a98253;
+        transform: translateY(-2px);
+    }
+
+    .success-message {
+        position: fixed;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #25251f;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        z-index: 1000;
+    }
+
+    @media (max-width: 850px) {
+        .admin-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+            min-height: auto;
+        }
+
+        .admin-content {
+            padding: 28px;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .admin-wrapper {
+            padding: 25px 15px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .page-title {
+            font-size: 25px;
+        }
+
+        .admin-content {
+            padding: 22px;
+        }
+    }
+</style>
+
+<% if(success && success.length > 0){ %>
+    <div class="success-message">
+        ✓ <%= success %>
+    </div>
+<% } %>
+
+<div class="admin-wrapper">
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-title">SCATCH / ADMIN</div>
+
+            <nav>
+                <a href="/shop" class="sidebar-link">← Back to Store</a>
+                <a href="/owner/admin" class="sidebar-link active">＋ Create Product</a>
+            </nav>
+
+            <div style="margin-top:60px; color:#88857e; font-size:12px; line-height:1.8;">
+                Manage your collection<br>
+                Create and add products<br>
+                Keep your store updated
+            </div>
+        </aside>
+
+        <main class="admin-content">
+
+            <div>
+                <span class="eyebrow">Product Management</span>
+                <h1 class="page-title">Create New Product</h1>
+                <p class="page-description">
+                    Add a new item to your SCATCH collection.
+                </p>
+            </div>
+
+            <form autocomplete="off"
+                  action="/product/create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <section class="form-section">
+                    <h2 class="section-heading">01 — Product Information</h2>
+
+                    <div class="form-group">
+                        <label class="field-label">Product Image</label>
+
+                        <div class="upload-box">
+                            <input name="image" type="file" accept="image/*" required>
+                            <p style="font-size:12px; color:#999; margin-top:10px;">
+                                Upload a clear, high-quality product image.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="field-label">Product Name</label>
+                            <input name="name" type="text"
+                                   placeholder="Enter product name"
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label">Product Price</label>
+                            <input name="price" type="number"
+                                   placeholder="₹ Enter price"
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label">Discount Price</label>
+                            <input name="discount" type="number"
+                                   placeholder="₹ Enter discount price"
+                                   class="form-input" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h2 class="section-heading">02 — Visual Appearance</h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="field-label">Background Color</label>
+                            <input name="bgcolor" type="text"
+                                   placeholder="#F5F2EC"
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label">Panel Color</label>
+                            <input name="panelcolor" type="text"
+                                   placeholder="#FFFFFF"
+                                   class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label">Text Color</label>
+                            <input name="textcolor" type="text"
+                                   placeholder="#25251F"
+                                   class="form-input" required>
+                        </div>
+                    </div>
+                </section>
+
+                <button type="submit" class="submit-btn">
+                    Create Product &nbsp; →
+                </button>
+
+            </form>
+        </main>
+    </div>
+</div>
+
+<%- include('./partials/footer') %>
