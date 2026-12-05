@@ -20,5 +20,9 @@
 - Cookie-based Authentication
 - Dynamic Server-Side Rendering using EJS
 
-## Project Link
-[Scatch - E-Commerce Web Application](https://github.com/pixelrnk/Scatch)
+  
+## Scatch – E-Commerce Web Application
+
+**GitHub Repository:** [Click here to view](https://github.com/pixelrnk/Scatch)
+
+**Live Demo:** [Click here to view](YOUR_DEPLOYED_URL)
